@@ -1,211 +1,147 @@
 # How to use OValue
 
-- [Production Core](#production-core)
-- [Pack Exchange](#pack-exchange)
-- [Shopping List](#shopping-list)
-- [Expirations Tracker](#expirations-tracker)
-
 🇮🇹 [Versione italiana](Come-usare-OValue)
+
+- [Production Core](#production-core): your metal production
+- [Pack Exchange](#pack-exchange): how many packages a build needs
+- [Opening planner](#opening-planner): which boosters to buy before opening packages
+- [Shopping List](#shopping-list): the cart for Dark Matter items
+- [Production Planner](#production-planner): the cheapest upgrade order
+
+Every tool works on the **active profile** (top right). With the [OValue Exporter](OValue-Exporter-EN) your data arrives on its own; otherwise see [Profiles → Without the exporter](Profiles#without-the-exporter).
+
+> Screenshots show the Italian interface; the layout is the same in every language.
 
 ---
 
 ## Production Core
 
-Calculates the hourly and daily metal production of your entire OGame empire, accounting for every in-game variable.
+Shows how much metal you produce per hour and per day, planet by planet, and which bonus each part comes from.
 
-### Account Settings
+![Production Core](https://raw.githubusercontent.com/wiki/nicolagalassi/ovalue/images/production-core.png)
 
-Before adding planets, configure the **Account Settings** panel:
+### Account settings
 
-| Field | Description |
-|-------|-------------|
-| Economy Speed | Universe economy speed (e.g. 8x, 4x…) |
-| Player Class | Collector (+25% mine production, boosted crawlers) or Other |
-| Rock'tal Enhancement (%) | Rock'tal class bonus that amplifies Collector bonuses |
-| Plasma Level | Each level adds +1% metal production |
-| LifeForm Bonus (%) | Total LF metal bonus (read from the Bonus LF page in OGame) |
-| Geologist | Active → +10% mine production |
-| Command Staff | Active → +2% total production |
-| Alliance Class | Trader → +5% production |
+The top panel sums up the values that apply to the whole empire: economy speed, player class, Plasma level, LifeForms bonus, Geologist, Commanding Staff and alliance class. The **from the game** tag means they came from the exporter.
 
-### Production Formula
+Use **Edit** to change them for a test (for example: "what if I were a Collector?"). The panel shows **edited** and a **Restore from game** button brings back the real values. The LifeForms bonus and the Collector bonus from LF research are worked out on their own from the research active on your planets.
 
-For each planet OValue calculates:
+### Planets
 
-```
-Base_Mine_Production = 30 × EcoSpeed × PositionMult × Level × 1.1^Level
-```
+Each card shows:
 
-**Position Multiplier:**
+- The planet's **hourly** and **daily** production.
+- The **coloured bar** and the list below it: how much each source is worth (base mine, Plasma, Geologist, Staff, Magma Forge or High Energy Smelting, LF research, crawlers, items, natural production).
+- Mine levels, lifeform, crawlers (with **CAP** when you have more crawlers than count), item and resource booster.
 
-| Position | Multiplier |
-|----------|-----------|
-| 8 | ×1.35 |
-| 7, 9 | ×1.23 |
-| 6, 10 | ×1.17 |
-| All others | ×1.00 |
+![Editing a planet](https://raw.githubusercontent.com/wiki/nicolagalassi/ovalue/images/planet-edit.png)
 
-The **total percentage bonus** applied to base production is the sum of:
+Open **Edit planet** to change levels, lifeform, LF building, item, resource booster, crawlers and overload (150%), or to switch single LF researches on or off. At the top of the card you change the position (P8 ×1.35, P7/P9 ×1.23…) and find **Clone** and **Delete**.
 
-| Source | Bonus |
-|--------|-------|
-| Plasma | +1% per level |
-| Collector | +25% × (1 + Rock'tal enhancement / 100) |
-| Geologist | +10% |
-| Command Staff | +2% |
-| Trader Alliance | +5% |
-| Bronze Item | +10% |
-| Silver Item | +20% |
-| Gold Item | +30% |
-| Platinum Item | +40% |
-| Custom Amplifier | Manually entered value |
-| Magma Forge — Rock'tal | +2% per level |
-| High Energy Smelting — Humans | +1.5% per level |
-| Global LF Bonus | Value in Account Settings |
-| Crawlers | See section below |
+Above the cards:
 
-### Crawlers
+- **New Planet** adds an empty planet.
+- **Edit all** applies one value to every planet at once (mine level, item, crawlers, lifeform, LF research…), after a confirmation.
+- The bin removes **all** planets, after a confirmation.
 
-Each crawler assigned provides **+2% metal mine production**.
+The bar at the bottom shows the total **Hourly Production** and the **Package (24h)**: the metal in one Metal Package, which is 24 hours of your production. Pack Exchange and the planners use this value.
 
-**With Collector class:**
-- Crawler bonus becomes `+2% × (1 + 50% × collFactor)` where `collFactor = 1 + Rock'tal enhancement / 100`
-- With **Overload (150%)** active, the crawler bonus is further multiplied ×1.5
-
-**Crawler cap per planet:**
-```
-Cap = (Metal Level + Crystal Level + Deuterium Level) × 8
-```
-With Geologist + Collector active, the cap is extended by the Collector/Rock'tal factor.
-
-> Crawlers are automatically capped — no need to manually correct the assigned number.
-
-### Planet Configuration
-
-For each planet you can set:
-
-- **Name** and **Position** in the solar system (1–15, affects the multiplier)
-- **Metal Mine**, **Crystal Mine** and **Deuterium Synthesizer** levels
-- **Lifeform**: Humans (High Energy Smelting) or Rock'tal (Magma Forge), with the respective building level
-- **Crawlers assigned** and **Overload** toggle
-- **Active Item**: select a metal booster or enter a custom percentage (Resource Amplifier)
-
-Use **Clone** to quickly duplicate a planet with similar settings.  
-Use **Bulk Edit** to apply a field (e.g. item, mine level) to all planets at once.
-
-### Importing from OGame
-
-The fastest workflow uses the [OValue Exporter](OValue-Exporter-EN) script:
-
-1. Visit **Overview** → script reads player class and officers
-2. Visit **LifeForm Bonuses** → reads LF bonuses
-3. Visit **Empire** → reads planets, mine levels and active items
-4. Click **⬇ Export Data** in the OValue panel: JSON is copied to clipboard
-5. Go to OValue → *Production Core* → **Import from OGame** → paste
-
-> The script automatically imports: eco speed, player class, plasma level, LF bonuses, per-planet items and global items for the Expirations Tracker.
-
-### Totals
-
-At the top of the page you'll find:
-- **Hourly production** — sum of all planets
-- **Daily production** (×24) — automatically used by Pack Exchange as the pack value
+> ⚠️ With automatic synchronization on, the next update from the exporter overwrites planet changes made by hand. To make estimates without losing them, use **Settings → Duplicate for manual estimates** (see [Profiles](Profiles#test-profiles)).
 
 ---
 
 ## Pack Exchange
 
-Plan how many MSU packs (Metal Standard Units) you need to reach your building, research or LifeForm goals, and estimate the cost in Dark Matter and Euro.
+Build a to-do list (buildings, research, ships, LF…) and Pack Exchange tells you how many **Metal Packages** it needs, how to convert the metal at the merchant and what it costs in Dark Matter and euros.
 
-### Core concept: MSU
+![Pack Exchange](https://raw.githubusercontent.com/wiki/nicolagalassi/ovalue/images/pack-exchange.png)
 
-All resources are converted into a common currency (**MSU = metal equivalent**) using exchange rates:
+1. **Pack value**: comes from Production Core (*Auto-synced from Production Core*). You can type a different one.
+2. **LifeForms Settings**: level of the *Mineral Research Centre* (−0.5% on mine costs per level, max 50%) and of the *LF Research Lab* (−0.25% on LF research costs per level, max 25%).
+3. **Builder**: pick a category and an item, then:
+   - **Target Lvl**: the level you want to reach;
+   - **Current Lvl**: set on its own to target − 1 (one level). Lower it to add up several levels, for example 24 to 26 to pay for levels 25 and 26;
+   - **N° Planets**: multiplies the cost (for fleet it becomes *Quantity*).
 
-```
-Total_MSU = Metal + (Crystal × RateM/RateC) + (Deuterium × RateM/RateD)
-```
+   Then **Add to List**.
+4. **Construction List**: the items you added, with metal, crystal and deuterium costs. Remove them one by one or all at once with **Clear**.
+5. **Resource Costs / Holdings**: enter the resources you already have. They are subtracted before the packages are worked out.
 
-Default rate: **3 : 2 : 1** (OGame standard). You can adjust it freely.
+The result is on the right:
 
-**Packs needed:**
-```
-Packs = ⌈ (Required_MSU - Stock_MSU) / Pack_Value ⌉
-```
+- **Metal Packs Needed** and total MSU (with **Copy**).
+- **Rates (Met : Cry : Deu)**: the merchant rate, 3:2:1 by default.
+- **Purchase Plan**: how much metal to buy in total, how much to keep and how much to convert to crystal and deuterium.
+- **DM Cost**: shop discount on packages, DM event bonus and payment method bonus (PayPal, card, Amazon: +1,000 DM per euro).
+- **Optimized Cost Est.**: the mix of Dark Matter packages (from €5 to €200) that covers the DM at the lowest price. **Smart (+20€)** accepts up to €20 more to move to bigger packages, which give more DM.
 
-The **pack value** equals your empire's daily metal production, auto-synced from Production Core. You can override it manually.
+> Discounts, events and holdings are **shared** between Pack Exchange, Production Planner and Shopping List: change them in one and they change in the others.
 
-### Builder
+The list can also be filled from the Production Planner with **Import to Pack Exchange**.
 
-Use the **Builder** to add items to the construction list:
+---
 
-| Category | Examples |
-|----------|---------|
-| Resource Buildings | Metal Mine, Crystal Mine, Deuterium Synth |
-| Buildings | Robotics Factory, Shipyard… |
-| Research | Plasma Technology, Hyperspace Drive… |
-| Fleet | Large Cargo, Deathstar… |
-| LF Buildings | Magma Forge, High Energy Smelting… |
-| LF Research | LF catalysts and enhancements |
+## Opening planner
 
-For each item set the **target level** and optionally the **starting level** — if you want to build from level 10 to 30, OValue automatically sums the cost of all intermediate levels.
+The second tab of Pack Exchange. Use it when you **already have** Metal Packages and some DM to spend: it decides which metal or resource boosters to buy for each planet and how many extra packages to take with the leftover DM, to get as much metal as possible when you open them.
 
-For multiple units (e.g. 50 Large Cargos) use the **Quantity** field.
+![Opening planner](https://raw.githubusercontent.com/wiki/nicolagalassi/ovalue/images/pack-opening-planner.png)
 
-**Applicable cost reductions:**
-- **Mineral Research Centre (Rock'tal)**: each level reduces mine costs by **0.5%** (max 50%)
-- **LF Research Lab**: each level reduces LF research costs by **0.25%** (max 25%)
+1. In **Budget**, enter the **packages already owned** and the **available DM**.
+2. In **DM Cost**, choose the discount on packages and the one on boosters. *Best possible discount* uses, for each item, the highest discount among the events.
+3. In **Boosters considered**, you can leave out the ones you don't want to buy.
 
-### Holdings (Stock)
+The **Best per planet** result shows total metal, packages opened (extra ones in brackets), the value of one package with boosters, the gain over buying no items and which boosters to buy. Below are the per-planet details and the **Strategy comparison** (same booster on every planet, no items…).
 
-Enter resources you already have: they are subtracted from the required MSU, reducing the number of packs needed.
-
-### Trade Plan
-
-The tool shows the **optimal trading plan**: how much of the metal purchased via packs should be kept as metal vs traded to crystal or deuterium to cover your exact resource shortfall, with no waste.
-
-### DM and Euro Cost Estimate
-
-Each MSU pack costs **60,000 Dark Matter** at base shop price.
-
-Factors that affect the cost:
-
-| Factor | Effect |
-|--------|--------|
-| Shop discount | –10%, –20%, –30% off base price |
-| DM event bonus | Increases DM received on purchase (e.g. +50%) |
-| Payment method bonus | PayPal/card: additional bonus where available |
-
-The tool calculates the **optimal combination of DM packs** to buy (€5 to €200) to cover the required DM at minimum Euro cost.
+> Boosters must be **active when you open the packages**. Metal boosters are counted in their 7-day version; resource boosters only come in 30 days, so they usually pay off only for large openings.
 
 ---
 
 ## Shopping List
 
-Catalogue of all items purchasable with Dark Matter in OGame.
+The catalogue of items you can buy with Dark Matter, with a cart that takes discount events into account.
 
-- Add items to the **cart** and view the total in DM
-- Enable the **active discount event** to see discounted prices in real time
-- Plan purchases ahead of an upcoming event
+![Shopping List](https://raw.githubusercontent.com/wiki/nicolagalassi/ovalue/images/shopping-list.png)
 
-> Fleet and expedition slot items show the associated bonus:
-> Gold +6/+3 slots · Silver +4/+2 slots · Bronze +2/+1 slots
+- **Active Events** (left): pick the running event. The items it covers are highlighted and show the discounted price.
+- **Search items** and **Categories** to move around the catalogue.
+- In each card choose tier and duration, set the quantity and press **Buy … DM +** to add it to the cart.
+- **Dark Matter Packages** (top): how much DM each package gives with the event bonus and the payment method bonus.
+
+The **cart** on the right shows the DM total and a **cost estimate in euros**, based on the package chosen in *Dark Matter Packages*; the line below says how many of those packages to buy. With the cashback event you also see the **expected cashback**. **Purchase Summary** opens the order recap, where you can fix quantities.
 
 ---
 
-## Expirations Tracker
+## Production Planner
 
-Shows at a glance when your officers and active items expire, reading data from the last [OValue Exporter](OValue-Exporter-EN) import.
+Give it a goal and it works out **the cheapest upgrade order** (mines, Plasma, LF buildings and research) to reach it, counting the cost in packages.
 
-**Color legend:**
+![Production Planner: settings](https://raw.githubusercontent.com/wiki/nicolagalassi/ovalue/images/planner-setup.png)
 
-| Color | Status |
-|-------|--------|
-| 🔴 Pulsing red | Expires within 24 hours |
-| 🟠 Orange | Expires within 10 days |
-| 🟢 Green | Active, more than 10 days left |
-| 🔵 Cyan | Permanent |
-| ⬜ Dimmed grey | Expired |
+### Goal
 
-The **progress bar** (visible on desktop) shows the percentage of duration remaining relative to the item's original total duration.
+- **Production**: a daily metal target. The ×1.5 / ×2 / ×3 / ×5 buttons work it out from your current production.
+- **Spending**: something to buy, for example Astrophysics 31 (cost in MSU, or **Use the Pack Exchange queue**). The planner raises production only while upgrades save packages on the goal, then stops and tells you whether buying it straight away is better.
+- **Max steps**: a safety limit on the number of upgrades.
 
-To refresh the Expirations Tracker, re-run the OGame export and re-import.
+### What it can build
+
+In **Upgrade categories** choose what to consider: Metal Mine, Crystal/Deuterium mines (only to raise the crawler cap), Plasma, LF buildings, LF research (with the list of researches to include). **Level cap** sets a maximum level per category (0 = no limit).
+
+### Simulation assumptions
+
+- **Pack value**: *Dynamic* recalculates the package value as production grows (every N packages); *Fixed* keeps the starting value, as if you opened every package before building.
+- **Player class**, **crawlers** (as many as allowed, or only the ones you have), **overload**, **item**, **resource booster** and **lifeform per planet**: they change the simulation only, not your profile.
+- Holdings and DM cost are the same as in Pack Exchange.
+
+Press **Calculate strategy**. The calculation runs in the background and you can keep using the app.
+
+### The plan
+
+![Production Planner: roadmap](https://raw.githubusercontent.com/wiki/nicolagalassi/ovalue/images/planner-results.png)
+
+- At the top: starting and final production, total packages, DM, euros and MSU, then **Contribution by category** and **Per-planet summary**.
+- **Upgrade roadmap**: the upgrades in order, with cost, packages, production gain, ROI and running totals. Filter by type with the tags at the top.
+- Tick the upgrades you have done. After a sync, the ones already built in Production Core are ticked on their own; **next** shows where to pick up. Progress also appears on the home page.
+- **Import to Pack Exchange** sends the upgrades to the cost list.
+- **Recompute the rest** keeps the upgrades already done and replans only the rest with current data. **New plan** starts over and clears your progress.

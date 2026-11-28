@@ -1,73 +1,84 @@
 # OValue Exporter
 
-A Greasemonkey/Tampermonkey script that automatically collects your OGame account data (officers, LifeForm, planets, global items) and makes it exportable to OValue in a single click.
+The script that brings your OGame account data into OValue, so you don't have to type in planets, levels and bonuses by hand.
 
 🇮🇹 [Versione italiana](OValue-Exporter)
+
+> ✅ **Tool approved by the OGame Origin team.** Official thread: [OValue Exporter on the forum](https://forum.origin.ogame.gameforge.com/forum/thread/334-ovalue-exporter/).
 
 ---
 
 ## Installation
 
-1. Install the **[Tampermonkey](https://www.tampermonkey.net/)** extension in your browser (Chrome, Edge, Firefox, Safari)
-2. Open the script page on **[Greasy Fork](https://greasyfork.org/it/users/1546037-nicolagalassi)**
-3. Click **Install script** and confirm
+1. Install the **[Tampermonkey](https://www.tampermonkey.net/)** extension (Chrome, Edge, Firefox, Safari).
+2. Install the script from **[Greasy Fork](https://greasyfork.org/scripts/574448)**, or from the **Install script** button at the top of OValue.
+3. Confirm the installation in Tampermonkey.
+
+When a new version is out, OValue shows **Update script**: one click and Tampermonkey offers the update.
 
 ---
 
-## Interface
+## First connection
 
-Once installed, the script adds an **OValue** entry to OGame's left navigation menu. Clicking it opens the control panel, positioned to the left of the menu in the background space.
+1. Log in to OGame and open the **Overview**.
+2. Go back to [ovalue.net](https://ovalue.net) in the **same browser**, or reload it if it was already open.
+3. OValue creates a profile named after your universe, makes it active and fills it in: account settings, planets, mines, crawlers, items, lifeforms and LF research.
 
-The panel is divided into three sections, each with a badge showing the reading status:
+From then on, every time you open the Overview the profile is updated. If OValue is already open in another tab, the data arrives on its own and you see **🔄 Data updated from the exporter**.
 
-- ✅ **READ** — data has been collected successfully
-- ❌ **MISSING** — you need to visit the corresponding page
-
----
-
-## How to collect data
-
-Visit the three pages in any order — each page is read automatically on load:
-
-### 👤 Overview
-Reads the **player class** and **officer status** (active and time remaining).
-
-→ Go to `?page=ingame&component=overview` (link available directly in the panel)
-
-### 🧬 LifeForm
-Reads the **LifeForm metal bonus** and the **class bonus** (for the Rock'tal Collector).
-
-→ Go to `?page=ingame&component=lfbonuses`
-
-### 🌍 Empire
-Reads for each planet: mine levels, crawlers, active production items.
-Also reads **global items** (fleet slots, expedition slots, expedition computer, etc.) with their remaining duration.
-
-→ Go to `?page=empire` and wait for the full page load
+If you play in several universes, each one gets its own profile: see [Profiles](Profiles).
 
 ---
 
-## Exporting data
+## What it reads, and when
 
-Once all three sections show ✅ **READ**:
+The script **does nothing in the game for you**: no clicks, no navigation, no timers or notifications. It only acts when you open a page.
 
-1. Click **⬇ Export OValue Data** in the panel
-2. The JSON is automatically copied to your clipboard
+| Page you open | What it reads |
+|---|---|
+| **Overview** | On load it asks the game for your account data (accountInfo) with **one** request: class, officers, planets, mines, crawlers, items, lifeforms, LF research and bonuses. If accountInfo does not answer, it falls back to the Empire data |
+| **Alliance** | The alliance class, from what is on screen |
+| A planet's **Resource settings** | Crawler overload, only when it cannot be worked out from real production (the panel tells you which planets) |
+| **Empire**, **LifeForm bonuses**, **LF research** | Only a fallback, when the panel reports missing data |
 
----
-
-## Importing into OValue
-
-1. Go to OValue → **Production Core**
-2. Click **Import from OGame**
-3. Paste the copied JSON
-4. Planets, settings and items are loaded into the active profile
+The account data request runs **at most once every 3 minutes**, whichever page triggers it (Overview or Empire); only the **↻ Refresh Data** button repeats it right away. The first time, the script also reads the universe name and speed from the public OGame API.
 
 ---
 
-## Notes
+## The in-game panel
 
-- Data is stored locally in the browser, separated by hostname (universe)
-- If you play on multiple universes, the script keeps their data separate automatically
-- **Clear Universe Cache** resets the collected data for the current universe so you can start fresh
-- Universe economy speed is read automatically from OGame's API on first run
+The left-hand menu in OGame gets an **OValue** entry that opens a panel with:
+
+- the sections collected, marked **✓ READ** or **✗ MISSING**, with a link to the page to open when something is missing;
+- **Metal / 24h**: your daily production, with a button to simulate it with the other class (Collector ⟷ General/Explorer);
+- **↻ Refresh Data**: reads your account data again right away, without waiting for the 3 minutes;
+- **↗ Open OValue**: opens ovalue.net in a new tab;
+- **⬇ Export OValue Data**: copies the data to the clipboard, for a manual import (see below);
+- **🗑 Clear Universe Cache**: deletes the data collected for this universe and starts over.
+
+---
+
+## Manual import
+
+If you use OValue in a different browser or device from OGame:
+
+1. In the in-game panel press **⬇ Export OValue Data**.
+2. In OValue go to **Settings → Import from OGame**, paste and press **Import now**.
+
+The data goes into the active profile.
+
+---
+
+## When something looks wrong
+
+Open **Settings → Sync Diagnostics** in OValue:
+
+- **Exporter Status** tells you whether the script was detected, its version and how many universes it holds.
+- **Recent sync events** shows what arrived and when (or why it was discarded).
+- **Copy Diagnostic Report** prepares a text to attach to a report.
+
+Common problems:
+
+- **Script not detected**: check that Tampermonkey is on and the script is enabled.
+- **Script active but no data**: you haven't opened the Overview in OGame since installing it.
+- **The profile does not update**: in Settings, **Automatic synchronization** is off for that profile.
